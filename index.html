@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi Lampu Lalu Lintas FSA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <h1>Simulasi Lampu Lalu Lintas</h1>
+        <p>Finite State Automata: MERAH → KUNING → HIJAU → KUNING → MERAH</p>
+      </header>
+
+      <section class="traffic-wrapper">
+        <div class="traffic-light">
+          <div class="lamp lamp-red" data-state="MERAH"></div>
+          <div class="lamp lamp-yellow" data-state="KUNING"></div>
+          <div class="lamp lamp-green" data-state="HIJAU"></div>
+        </div>
+        <div class="timer-display">
+          <span class="timer-label">Countdown</span>
+          <span id="timer">30</span>
+          <span class="timer-unit">detik</span>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="mode-toggle">
+          <label for="modeSwitch">Mode:</label>
+          <button id="modeSwitch" aria-pressed="true">Otomatis</button>
+        </div>
+        <div class="action-buttons">
+          <button id="nextStateBtn" class="secondary">Next State</button>
+          <button id="emergencyBtn" class="danger">Emergency (MERAH)</button>
+        </div>
+        <p class="mode-hint">
+          Mode manual menghentikan timer dan mengharuskan Anda menekan
+          <strong>Next State</strong>.
+        </p>
+      </section>
+
+      <section class="log-panel">
+        <h2>Log Transisi</h2>
+        <ul id="logList" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
